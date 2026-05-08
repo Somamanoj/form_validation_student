@@ -1,0 +1,192 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal - Secure Data Validation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="theme-toggle">
+    <i class="fas fa-moon" id="theme-icon"></i>
+  </div>
+  <div class="container">
+    <div class="header">
+      <h1>Student Registration Portal</h1>
+      <p>Secure validation for educational data quality</p>
+    </div>
+    <div id="loading-spinner" class="spinner" style="display: none;">
+      <div class="spinner-circle"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-button active" onclick="showTab('register')">Register</button>
+      <button class="tab-button" onclick="showTab('login')">Login</button>
+      <button class="tab-button" onclick="showTab('admin')" id="admin-tab" style="display: none;">Admin</button>
+    </div>
+
+    <form id="register-form" class="form active">
+      <i class="fas fa-user-graduate"></i>
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" id="student-name" onkeyup="validateStudentName()">
+        <span id="student-name-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="student@university.edu" id="student-email" onkeyup="validateStudentEmail()">
+        <span id="student-email-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="123 456 7890" id="student-phone" onkeyup="validateStudentPhone()">
+        <span id="student-phone-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Age</label>
+        <input type="number" placeholder="18" id="student-age" onkeyup="validateStudentAge()">
+        <span id="student-age-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Course</label>
+        <select id="student-course" onchange="validateStudentCourse()">
+          <option value="">Select Course</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Business">Business</option>
+          <option value="Arts">Arts</option>
+          <option value="Medicine">Medicine</option>
+        </select>
+        <span id="student-course-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="password-container">
+          <input type="password" placeholder="Create strong password" id="student-password" onkeyup="validateStudentPassword()">
+          <i class="fas fa-eye" id="toggle-password" onclick="togglePassword('student-password')"></i>
+        </div>
+        <span id="student-password-error"></span>
+        <div id="password-strength" class="strength-meter">
+          <div id="strength-bar"></div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <div class="password-container">
+          <input type="password" placeholder="Confirm password" id="student-confirm-password" onkeyup="validateStudentConfirmPassword()">
+          <i class="fas fa-eye" id="toggle-confirm-password" onclick="togglePassword('student-confirm-password')"></i>
+        </div>
+        <span id="student-confirm-password-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Student ID</label>
+        <input type="text" placeholder="STU123456" id="student-id" onkeyup="validateStudentId()">
+        <span id="student-id-error"></span>
+      </div>
+
+      <button onclick="return registerStudent()">Register</button>
+      <button type="button" onclick="resetForm('register')">Reset</button>
+      <span id="register-submit-error"></span>
+    </form>
+
+    <form id="login-form" class="form">
+      <i class="fas fa-sign-in-alt"></i>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter Email" id="login-email" onkeyup="validateLoginEmail()">
+        <span id="login-email-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter Password" id="login-password" onkeyup="validateLoginPassword()">
+        <span id="login-password-error"></span>
+      </div>
+
+      <button onclick="return loginUser()">Login</button>
+      <button type="button" onclick="resetForm('login')">Reset</button>
+      <span id="login-submit-error"></span>
+    </form>
+
+    <form id="signup-form" class="form">
+      <i class="fas fa-user-plus"></i>
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" id="signup-name" onkeyup="validateSignupName()">
+        <span id="signup-name-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter Email" id="signup-email" onkeyup="validateSignupEmail()">
+        <span id="signup-email-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="password-container">
+          <input type="password" placeholder="Enter Password" id="signup-password" onkeyup="validateSignupPassword()">
+          <i class="fas fa-eye" id="toggle-password" onclick="togglePassword('signup-password')"></i>
+        </div>
+        <span id="signup-password-error"></span>
+        <div id="password-strength" class="strength-meter">
+          <div id="strength-bar"></div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <div class="password-container">
+          <input type="password" placeholder="Confirm Password" id="signup-confirm-password" onkeyup="validateSignupConfirmPassword()">
+          <i class="fas fa-eye" id="toggle-confirm-password" onclick="togglePassword('signup-confirm-password')"></i>
+        </div>
+        <span id="signup-confirm-password-error"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Age</label>
+        <input type="number" placeholder="Enter Age" id="signup-age" onkeyup="validateSignupAge()">
+        <span id="signup-age-error"></span>
+      </div>
+
+      <button onclick="return signupUser()">Sign Up</button>
+      <button type="button" onclick="resetForm('signup')">Reset</button>
+      <span id="signup-submit-error"></span>
+    </form>
+
+    <div id="admin-form" class="form">
+      <i class="fas fa-cogs"></i>
+      <h2>Admin Dashboard</h2>
+      <h3>Registered Students</h3>
+      <input type="text" id="search-students" placeholder="Search students..." onkeyup="filterTable('students-table', this.value)">
+      <button onclick="exportToCSV('students')">Export to CSV</button>
+      <table id="students-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Student ID</th>
+            <th>Registration Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button onclick="logout()">Logout</button>
+    </div>
+  <script src="script.js"></script>   
+</body>
+</html>
